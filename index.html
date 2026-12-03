@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokoku – Belanja Online Mudah & Terpercaya</title>
+<meta name="description" content="Belanja produk pilihan dengan harga terbaik, gratis ongkir, dan pengiriman cepat.">
+<style>
+  :root{
+    --bg:#fafaf7; --ink:#1c1c1a; --muted:#6b6b66; --line:#e8e6df;
+    --accent:#e4572e; --accent-dark:#c4431f; --card:#fff; --soft:#f3efe6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .btn{display:inline-block;background:var(--accent);color:#fff;border:0;padding:13px 26px;border-radius:999px;font-weight:600;font-size:1rem;cursor:pointer;transition:.2s}
+  .btn:hover{background:var(--accent-dark);transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:#fff}
+
+  /* Promo bar & nav */
+  .promo{background:var(--ink);color:#fff;text-align:center;font-size:.85rem;padding:8px 12px}
+  header{position:sticky;top:0;background:rgba(250,250,247,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+  nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;font-size:1.4rem;letter-spacing:-.5px}
+  .logo span{color:var(--accent)}
+  .links{display:flex;gap:28px;font-size:.95rem;color:var(--muted)}
+  .links a:hover{color:var(--ink)}
+  .cart{position:relative;background:none;border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;font-size:.95rem;font-weight:600}
+  .cart b{background:var(--accent);color:#fff;border-radius:999px;font-size:.75rem;padding:1px 8px;margin-left:6px}
+
+  /* Hero */
+  .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding:64px 0}
+  .tag{display:inline-block;background:var(--soft);color:var(--accent-dark);font-weight:600;font-size:.8rem;padding:5px 12px;border-radius:999px;margin-bottom:18px}
+  h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.08;letter-spacing:-1.5px;margin-bottom:18px}
+  .hero p{color:var(--muted);font-size:1.1rem;max-width:460px;margin-bottom:28px}
+  .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-art{aspect-ratio:1;border-radius:32px;background:linear-gradient(135deg,#f6c177,#e4572e);display:grid;place-items:center;font-size:7rem;position:relative;overflow:hidden}
+  .hero-art::after{content:"";position:absolute;width:60%;height:60%;border-radius:50%;background:rgba(255,255,255,.18);top:-10%;right:-10%}
+  .stats{display:flex;gap:32px;margin-top:36px;font-size:.9rem;color:var(--muted)}
+  .stats strong{display:block;font-size:1.4rem;color:var(--ink)}
+
+  /* Sections */
+  section{padding:56px 0}
+  .head{display:flex;justify-content:space-between;align-items:end;margin-bottom:28px}
+  h2{font-size:1.8rem;letter-spacing:-.5px}
+  .head a{color:var(--accent);font-weight:600;font-size:.95rem}
+
+  .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .cat{background:var(--soft);border-radius:20px;padding:28px 20px;text-align:center;transition:.2s}
+  .cat:hover{transform:translateY(-4px)}
+  .cat div{font-size:2.4rem;margin-bottom:8px}
+  .cat span{font-weight:600}
+
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+  .card:hover{box-shadow:0 10px 30px rgba(0,0,0,.08);transform:translateY(-3px)}
+  .thumb{aspect-ratio:1;display:grid;place-items:center;font-size:4rem;position:relative}
+  .badge{position:absolute;top:12px;left:12px;background:var(--accent);color:#fff;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px}
+  .info{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .info h3{font-size:1rem}
+  .stars{color:#f5a623;font-size:.85rem}
+  .stars small{color:var(--muted)}
+  .price{display:flex;gap:8px;align-items:baseline;margin-top:auto}
+  .price b{font-size:1.1rem}
+  .price s{color:var(--muted);font-size:.85rem}
+  .add{margin-top:10px;width:100%;padding:10px;border-radius:12px;border:1.5px solid var(--ink);background:none;font-weight:600;cursor:pointer;transition:.2s}
+  .add:hover{background:var(--ink);color:#fff}
+
+  .perks{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+  .perk{padding:24px 12px}
+  .perk div{font-size:2rem;margin-bottom:8px}
+  .perk h4{margin-bottom:4px}
+  .perk p{color:var(--muted);font-size:.9rem}
+
+  .news{background:var(--ink);color:#fff;border-radius:28px;padding:56px 32px;text-align:center}
+  .news p{color:#bbb;margin:10px 0 24px}
+  .news form{display:flex;gap:10px;max-width:440px;margin:0 auto}
+  .news input{flex:1;padding:13px 18px;border-radius:999px;border:0;font-size:1rem}
+
+  footer{border-top:1px solid var(--line);margin-top:56px;padding:32px 0;color:var(--muted);font-size:.9rem}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,100px);background:var(--ink);color:#fff;padding:12px 22px;border-radius:999px;transition:.3s;font-size:.9rem;z-index:20}
+  .toast.show{transform:translate(-50%,0)}
+
+  @media(max-width:860px){
+    .hero{grid-template-columns:1fr;padding:36px 0}
+    .links{display:none}
+    .cats,.grid,.perks{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(max-width:480px){.news form{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<div class="promo">🚚 Gratis ongkir untuk pembelian di atas Rp200.000 · Pakai kode <b>HEMAT10</b></div>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a href="#" class="logo">Toko<span>ku</span></a>
+      <div class="links">
+        <a href="#kategori">Kategori</a>
+        <a href="#produk">Produk</a>
+        <a href="#keunggulan">Keunggulan</a>
+        <a href="#promo">Promo</a>
+      </div>
+      <button class="cart" aria-label="Keranjang">🛒 Keranjang<b id="count">0</b></button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <span class="tag">✨ Koleksi Terbaru 2026</span>
+        <h1>Belanja lebih mudah, harga lebih hemat.</h1>
+        <p>Ribuan produk pilihan dengan kualitas terjamin. Pesan hari ini, sampai di depan pintu Anda dalam hitungan hari.</p>
+        <div class="cta">
+          <a href="#produk" class="btn">Belanja Sekarang</a>
+          <a href="#kategori" class="btn ghost">Lihat Kategori</a>
+        </div>
+        <div class="stats">
+          <div><strong>50rb+</strong>Pelanggan puas</div>
+          <div><strong>4.9/5</strong>Rating toko</div>
+          <div><strong>2 hari</strong>Rata-rata kirim</div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">🛍️</div>
+    </div>
+  </div>
+
+  <section id="kategori">
+    <div class="wrap">
+      <div class="head"><h2>Belanja per Kategori</h2></div>
+      <div class="cats">
+        <a href="#produk" class="cat"><div>👕</div><span>Fashion</span></a>
+        <a href="#produk" class="cat"><div>🎧</div><span>Elektronik</span></a>
+        <a href="#produk" class="cat"><div>🏠</div><span>Rumah Tangga</span></a>
+        <a href="#produk" class="cat"><div>💄</div><span>Kecantikan</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="produk">
+    <div class="wrap">
+      <div class="head"><h2>Produk Terlaris</h2><a href="#">Lihat semua →</a></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="keunggulan">
+    <div class="wrap">
+      <div class="perks">
+        <div class="perk"><div>🚚</div><h4>Pengiriman Cepat</h4><p>Dikirim di hari yang sama untuk pesanan sebelum jam 15.00.</p></div>
+        <div class="perk"><div>🔒</div><h4>Pembayaran Aman</h4><p>Transfer, e-wallet, kartu, dan COD tersedia.</p></div>
+        <div class="perk"><div>↩️</div><h4>Retur 7 Hari</h4><p>Tidak cocok? Kembalikan tanpa ribet.</p></div>
+        <div class="perk"><div>💬</div><h4>CS Responsif</h4><p>Siap membantu setiap hari, jam 08.00–21.00.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="promo">
+    <div class="wrap">
+      <div class="news">
+        <h2>Dapat diskon 10% untuk pesanan pertama</h2>
+        <p>Daftar newsletter kami dan jadi yang pertama tahu promo terbaru.</p>
+        <form id="form">
+          <input type="email" placeholder="Alamat email Anda" required>
+          <button class="btn" type="submit">Daftar</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Tokoku. Hak cipta dilindungi.</div>
+    <div>Tentang · Bantuan · Syarat & Ketentuan · Kebijakan Privasi</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const products = [
+    {n:"Kaos Katun Premium", e:"👕", p:89000, o:129000, r:4.8, c:312, bg:"#fde8e0", b:"-31%"},
+    {n:"Headphone Nirkabel", e:"🎧", p:349000, o:499000, r:4.7, c:198, bg:"#e0ecfd", b:"-30%"},
+    {n:"Tas Ransel Urban", e:"🎒", p:219000, o:null, r:4.9, c:154, bg:"#e6f5e1", b:"Baru"},
+    {n:"Sepatu Sneakers", e:"👟", p:279000, o:379000, r:4.6, c:421, bg:"#fdf3d9", b:"-26%"},
+    {n:"Lampu Meja LED", e:"💡", p:129000, o:null, r:4.8, c:87, bg:"#f1e4fb", b:""},
+    {n:"Jam Tangan Klasik", e:"⌚", p:459000, o:599000, r:4.9, c:236, bg:"#e0f4f4", b:"-23%"},
+    {n:"Botol Minum Stainless", e:"🧴", p:69000, o:89000, r:4.7, c:540, bg:"#ffe4ee", b:"-22%"},
+    {n:"Skincare Set Harian", e:"🧴", p:189000, o:249000, r:4.8, c:305, bg:"#fbeedd", b:"Best Seller"}
+  ];
+  const rp = n => "Rp" + n.toLocaleString("id-ID");
+  const grid = document.getElementById("grid");
+  grid.innerHTML = products.map((x,i)=>`
+    <article class="card">
+      <div class="thumb" style="background:${x.bg}">${x.e}${x.b?`<span class="badge">${x.b}</span>`:""}</div>
+      <div class="info">
+        <h3>${x.n}</h3>
+        <div class="stars">★ ${x.r} <small>(${x.c})</small></div>
+        <div class="price"><b>${rp(x.p)}</b>${x.o?`<s>${rp(x.o)}</s>`:""}</div>
+        <button class="add" data-i="${i}">+ Keranjang</button>
+      </div>
+    </article>`).join("");
+
+  let count = 0;
+  const countEl = document.getElementById("count"), toast = document.getElementById("toast");
+  let t;
+  function show(msg){ toast.textContent = msg; toast.classList.add("show"); clearTimeout(t); t = setTimeout(()=>toast.classList.remove("show"),1800); }
+  grid.addEventListener("click", e=>{
+    const b = e.target.closest(".add"); if(!b) return;
+    countEl.textContent = ++count;
+    show(products[b.dataset.i].n + " ditambahkan ke keranjang");
+  });
+  document.getElementById("form").addEventListener("submit", e=>{
+    e.preventDefault(); e.target.reset(); show("Terima kasih! Kode diskon dikirim ke email Anda.");
+  });
+</script>
+</body>
+</html>
